@@ -23,6 +23,17 @@
     };
   };
 
+  # GitHub CLI, configured declaratively.
+  programs.gh = {
+    enable = true;
+    # Let gh manage credentials for git over HTTPS (so `git push` works
+    # once you've run `gh auth login`).
+    gitCredentialHelper.enable = true;
+    settings = {
+      git_protocol = "https";
+    };
+  };
+
   # Bash, managed declaratively.
   programs.bash = {
     enable = true;
