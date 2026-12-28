@@ -10,23 +10,28 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+    let
       system = "x86_64-linux";
-      modules = [
-        ./configuration.nix
+    in
+    {
+      # System configuration. Build & activate with:
+      #   sudo nixos-rebuild switch --flake .
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          ./configuration.nix
+        ];
+      };
 
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          # Back up any pre-existing dotfile Home Manager wants to manage
-          # (e.g. the ~/.gitconfig created manually) to <file>.backup
-          # instead of failing the activation.
-          home-manager.backupFileExtension = "backup";
-          home-manager.users.norton = import ./home.nix;
-        }
-      ];
+      # Standalone Home Manager (user environment). No sudo needed:
+      #   home-manager switch --flake .
+      homeConfigurations."norton" = home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
+        modules = [ ./home.nix ];
+      };
     };
-  };
 }
