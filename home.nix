@@ -16,9 +16,9 @@
   # Git, configured declaratively. Replaces ~/.gitconfig.
   programs.git = {
     enable = true;
-    userName = "nortonbatista";
-    userEmail = "49415914+nortonbatista@users.noreply.github.com";
-    extraConfig = {
+    settings = {
+      user.name = "nortonbatista";
+      user.email = "49415914+nortonbatista@users.noreply.github.com";
       init.defaultBranch = "main";
     };
   };
