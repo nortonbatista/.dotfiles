@@ -1,0 +1,28 @@
+{ config, pkgs, ... }:
+
+{
+  home.username = "norton";
+  home.homeDirectory = "/home/norton";
+
+  # The Home Manager release this configuration targets. Keep in sync with
+  # system.stateVersion unless you know you need otherwise.
+  home.stateVersion = "26.05";
+
+  # User-level packages, managed declaratively (separate from
+  # environment.systemPackages in configuration.nix).
+  home.packages = with pkgs; [
+  ];
+
+  # Git, configured declaratively. Replaces ~/.gitconfig.
+  programs.git = {
+    enable = true;
+    userName = "nortonbatista";
+    userEmail = "49415914+nortonbatista@users.noreply.github.com";
+    extraConfig = {
+      init.defaultBranch = "main";
+    };
+  };
+
+  # Let Home Manager install and manage itself.
+  programs.home-manager.enable = true;
+}
