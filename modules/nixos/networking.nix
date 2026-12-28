@@ -1,0 +1,6 @@
+# Networking. The hostname itself is set per-host in hosts/<name>/default.nix.
+{ ... }:
+
+{
+  networking.networkmanager.enable = true;
+}

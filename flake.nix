@@ -19,9 +19,7 @@
       #   sudo nixos-rebuild switch --flake .
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
-        modules = [
-          ./configuration.nix
-        ];
+        modules = [ ./hosts/nixos ];
       };
 
       # Standalone Home Manager (user environment). No sudo needed:
@@ -31,7 +29,7 @@
           inherit system;
           config.allowUnfree = true;
         };
-        modules = [ ./home.nix ];
+        modules = [ ./home ];
       };
     };
 }

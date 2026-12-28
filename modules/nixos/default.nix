@@ -1,0 +1,16 @@
+# Aggregates every system module in this directory. Hosts import this folder.
+{ ... }:
+
+{
+  imports = [
+    ./boot.nix
+    ./networking.nix
+    ./locale.nix
+    ./desktop.nix
+    ./audio.nix
+    ./printing.nix
+    ./users.nix
+    ./nix-settings.nix
+    ./packages.nix
+  ];
+}
