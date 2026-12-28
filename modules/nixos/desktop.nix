@@ -1,6 +1,6 @@
 # Graphical desktop: X11, GNOME, the GDM login manager, keyboard layout,
 # and the Firefox browser.
-{ ... }:
+{ pkgs, ... }:
 
 {
   services.xserver.enable = true;
@@ -16,4 +16,29 @@
   };
 
   programs.firefox.enable = true;
+
+  # Strip GNOME's default apps we don't use. Essentials (Files, Console,
+  # Settings, Calculator, Text Editor, System Monitor, image/document
+  # viewers, Disks) are kept.
+  environment.gnome.excludePackages = with pkgs; [
+    epiphany          # GNOME Web (using Firefox instead)
+    gnome-tour        # welcome tour
+    gnome-maps
+    gnome-weather
+    gnome-music
+    gnome-contacts
+    gnome-connections # remote desktop client
+    gnome-characters
+    gnome-tecla       # keyboard layout viewer
+    gnome-clocks
+    gnome-calendar
+    gnome-logs
+    gnome-font-viewer
+    yelp              # help viewer
+    snapshot          # camera
+    simple-scan       # document scanner
+    showtime          # video player
+    decibels          # audio player
+    gnome-user-docs
+  ];
 }
