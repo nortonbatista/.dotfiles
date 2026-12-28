@@ -44,7 +44,7 @@
     # once you've run `gh auth login`).
     gitCredentialHelper.enable = true;
     settings = {
-      git_protocol = "https";
+      git_protocol = "ssh";
     };
   };
 
