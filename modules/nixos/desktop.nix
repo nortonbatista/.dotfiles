@@ -1,5 +1,5 @@
-# Graphical desktop: X11, GNOME, the GDM login manager, keyboard layout,
-# and the Firefox browser.
+# Graphical desktop: X11, GNOME, the GDM login manager, and keyboard layout.
+# The web browser (LibreWolf) is managed per-user in home/librewolf.nix.
 { pkgs, ... }:
 
 {
@@ -14,8 +14,6 @@
     layout = "us";
     variant = "intl";
   };
-
-  programs.firefox.enable = true;
 
   # Strip GNOME's default apps we don't use. Essentials (Files, Console,
   # Settings, Calculator, Text Editor, System Monitor, image/document

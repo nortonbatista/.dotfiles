@@ -7,6 +7,7 @@
     ./gh.nix
     ./ssh.nix
     ./bash.nix
+    ./librewolf.nix
     ./packages.nix
   ];
 
