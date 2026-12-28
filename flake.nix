@@ -17,9 +17,9 @@
     {
       # System configuration. Build & activate with:
       #   sudo nixos-rebuild switch --flake .
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.archie = nixpkgs.lib.nixosSystem {
         inherit system;
-        modules = [ ./hosts/nixos ];
+        modules = [ ./hosts/archie ];
       };
 
       # Standalone Home Manager (user environment). No sudo needed:
