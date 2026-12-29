@@ -70,6 +70,9 @@
       ];
       SPACESHIP_USER_SHOW = "always";
       SPACESHIP_PROMPT_ADD_NEWLINE = "false";
+      # Async mode keeps a hidden zsh running, so Console asks for confirmation
+      # on every close. The prompt is just as fast without it.
+      SPACESHIP_PROMPT_ASYNC = "false";
       SPACESHIP_CHAR_SYMBOL = "❯";
       SPACESHIP_CHAR_SUFFIX = " ";
     };
