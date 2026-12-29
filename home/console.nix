@@ -34,16 +34,16 @@ let
       "#403f53" # black
       "#de3d3b" # red
       "#08916a" # green
-      "#e0af02" # yellow
+      "#8f6b00" # yellow (darker than Light Owl's #e0af02, which is hard to read)
       "#288ed7" # blue
       "#d6438a" # magenta
       "#2aa298" # cyan
       "#93a1a1" # white
-      # Bright variants. Light Owl only changes yellow.
+      # Bright variants, same as above.
       "#403f53"
       "#de3d3b"
       "#08916a"
-      "#daaa01"
+      "#8f6b00"
       "#288ed7"
       "#d6438a"
       "#2aa298"
