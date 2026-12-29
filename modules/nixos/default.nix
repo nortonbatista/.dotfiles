@@ -9,6 +9,7 @@
     ./desktop.nix
     ./audio.nix
     ./firmware.nix
+    ./editor.nix
     ./fonts.nix
     ./shell.nix
     ./users.nix
