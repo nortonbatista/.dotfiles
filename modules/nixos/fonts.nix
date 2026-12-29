@@ -1,5 +1,5 @@
-# System fonts, including Nerd Fonts for terminal glyphs used by starship,
-# eza and other tools in home/shell.nix.
+# System fonts, including Nerd Fonts for terminal glyphs used by the
+# prompt, eza and other tools in home/shell.nix.
 { pkgs, ... }:
 
 {
@@ -10,9 +10,8 @@
       nerd-fonts.symbols-only # icon glyphs to patch into non-Nerd fonts
     ];
 
-    # Resolve the generic "Monospace" alias — used by GNOME Console and most
-    # terminals — to the Nerd Font, so icon glyphs render out of the box.
-    # (fontconfig still auto-falls-back to other fonts for missing glyphs.)
-    fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font Mono" ];
+    # Font behind the generic "monospace" alias. GNOME apps use their own
+    # setting instead; see home/gnome.nix.
+    fontconfig.defaultFonts.monospace = [ "FiraCode Nerd Font Mono" ];
   };
 }
