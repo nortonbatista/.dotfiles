@@ -1,5 +1,5 @@
 # Packages installed into the system profile (available to every user).
-# User-only tooling belongs in home/; developer tooling in dev.nix.
+# User-only tooling belongs in home/; developer tooling in ./dev.
 { pkgs, ... }:
 
 {
