@@ -19,7 +19,9 @@
 
     # Plugins (zsh-completions is in home.packages below).
     autosuggestion.enable = true;
-    fastSyntaxHighlighting.enable = true;
+    # Not fast-syntax-highlighting (which Rocketseat uses): it makes spaceship
+    # print a literal $(spaceship::prompt) on commands like `source file`.
+    syntaxHighlighting.enable = true;
     historySubstringSearch = {
       enable = true;
       # Terminals send either sequence for the arrows, depending on mode.
