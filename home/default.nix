@@ -3,9 +3,7 @@
 
 {
   imports = [
-    ./git.nix
-    ./gh.nix
-    ./ssh.nix
+    ./dev
     ./bash.nix
     ./librewolf.nix
     ./packages.nix
