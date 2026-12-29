@@ -11,6 +11,8 @@
   programs.eza = {
     enable = true;
     enableZshIntegration = true;
+    icons = "auto";
+    git = true;
   };
 
   # `cat` with syntax highlighting and paging.
