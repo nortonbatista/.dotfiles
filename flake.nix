@@ -2,10 +2,18 @@
   description = "Norton's NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Provides an up-to-date mcp-nixos via its own overlay (ships its own
+    # FastMCP stack, so it builds on unstable and talks to the current
+    # search.nixos.org backend).
+    mcp-nixos = {
+      url = "github:utensils/mcp-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -19,6 +27,7 @@
       #   sudo nixos-rebuild switch --flake .
       nixosConfigurations.archie = nixpkgs.lib.nixosSystem {
         inherit system;
+        specialArgs = { inherit inputs; };
         modules = [ ./hosts/archie ];
       };
 
