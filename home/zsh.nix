@@ -1,8 +1,8 @@
-# Bash shell configuration.
+# Zsh configuration (login shell is set in modules/nixos/shell.nix).
 { ... }:
 
 {
-  programs.bash = {
+  programs.zsh = {
     enable = true;
     shellAliases = {
       # Rebuild both the system and the user environment in one go.

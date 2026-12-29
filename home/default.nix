@@ -4,7 +4,7 @@
 {
   imports = [
     ./dev
-    ./bash.nix
+    ./zsh.nix
     ./shell.nix
     ./librewolf.nix
     ./packages.nix

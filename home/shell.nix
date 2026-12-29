@@ -1,5 +1,5 @@
 # Modern CLI tooling: prompt, nicer coreutils replacements, fuzzy navigation.
-# Bash integrations hook into programs.bash (enabled in ./bash.nix).
+# Zsh integrations hook into programs.zsh (enabled in ./zsh.nix).
 { ... }:
 
 {
@@ -7,10 +7,10 @@
   programs.starship.enable = true;
 
   # `ls` replacement with colours, icons and git awareness.
-  # Bash integration adds ls/ll/la/lt aliases.
+  # Zsh integration adds ls/ll/la/lt aliases.
   programs.eza = {
     enable = true;
-    enableBashIntegration = true;
+    enableZshIntegration = true;
   };
 
   # `cat` with syntax highlighting and paging.
@@ -19,13 +19,13 @@
   # Fuzzy finder — adds Ctrl-R (history), Ctrl-T (files), Alt-C (cd).
   programs.fzf = {
     enable = true;
-    enableBashIntegration = true;
+    enableZshIntegration = true;
   };
 
   # Smart directory jumping: `z <partial>` instead of long `cd` paths.
   programs.zoxide = {
     enable = true;
-    enableBashIntegration = true;
+    enableZshIntegration = true;
   };
 
   # Faster, smarter grep.
