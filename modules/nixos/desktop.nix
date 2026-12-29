@@ -45,4 +45,9 @@
     decibels          # audio player
     gnome-user-docs
   ];
+
+  # Drop the offline HTML docs — this removes the "NixOS Manual" app from
+  # GNOME (the nixos-help launcher) and the HTML manual. Man pages are
+  # unaffected, so `man configuration.nix` still works.
+  documentation.doc.enable = false;
 }
