@@ -9,6 +9,7 @@
     ./desktop.nix
     ./audio.nix
     ./printing.nix
+    ./fonts.nix
     ./users.nix
     ./nix-settings.nix
     ./packages.nix
