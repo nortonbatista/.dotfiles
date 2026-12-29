@@ -28,6 +28,10 @@
     options = {
       light = true;
       syntax-theme = "ansi"; # use the terminal's colors
+      minus-style = "syntax #ffebe9";
+      minus-emph-style = "syntax #ffcecb";
+      plus-style = "syntax #e6ffec";
+      plus-emph-style = "syntax #abf2bc";
       line-numbers = true;
       line-numbers-zero-style = "#93a1a1"; # default is unreadable on light
       navigate = true; # n/N jump between files
