@@ -13,12 +13,16 @@
   };
 
   # `cat` with syntax highlighting and paging.
-  programs.bat.enable = true;
+  programs.bat = {
+    enable = true;
+    config.theme = "ansi"; # use the terminal's colors
+  };
 
   # Fuzzy finder — adds Ctrl-R (history), Ctrl-T (files), Alt-C (cd).
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+    defaultOptions = [ "--color=light" ];
   };
 
   # Smart directory jumping: `z <partial>` instead of long `cd` paths.

@@ -6,6 +6,7 @@
     ./dev
     ./zsh.nix
     ./shell.nix
+    ./console.nix
     ./gnome.nix
     ./librewolf.nix
     ./packages.nix

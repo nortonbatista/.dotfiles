@@ -18,7 +18,11 @@
     };
 
     # Plugins (zsh-completions is in home.packages below).
-    autosuggestion.enable = true;
+    autosuggestion = {
+      enable = true;
+      # The default color is the same as normal text in Light Owl.
+      highlight = "fg=#93a1a1";
+    };
     # Not fast-syntax-highlighting (which Rocketseat uses): it makes spaceship
     # print a literal $(spaceship::prompt) on commands like `source file`.
     syntaxHighlighting.enable = true;
