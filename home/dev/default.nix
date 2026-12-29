@@ -5,6 +5,7 @@
   imports = [
     ./git.nix
     ./gh.nix
+    ./neovim.nix
     ./ssh.nix
   ];
 }

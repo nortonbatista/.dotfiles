@@ -21,7 +21,7 @@ hosts/archie/          # machine-specific: hostname, stateVersion, hardware scan
 modules/nixos/         # system config, one concern per file (+ default.nix imports all)
 modules/nixos/dev/     # system developer tooling: claude-code, mcp-nixos, docker
 home/                  # user config, one concern per file (+ default.nix)
-home/dev/              # developer tooling: git, gh, ssh
+home/dev/              # developer tooling: git, gh, neovim, ssh
 ```
 
 - System modules merge via `modules/nixos/default.nix`; add a new file there.
