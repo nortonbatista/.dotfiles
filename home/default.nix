@@ -5,6 +5,7 @@
   imports = [
     ./dev
     ./bash.nix
+    ./shell.nix
     ./librewolf.nix
     ./packages.nix
   ];
