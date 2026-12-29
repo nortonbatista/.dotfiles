@@ -14,7 +14,6 @@
     ./users.nix
     ./nix-settings.nix
     ./packages.nix
-    ./dev.nix
-    ./docker.nix
+    ./dev
   ];
 }

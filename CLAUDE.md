@@ -19,13 +19,14 @@ Norton's personal **NixOS flake** configuration.
 flake.nix              # inputs + wiring only
 hosts/archie/          # machine-specific: hostname, stateVersion, hardware scan
 modules/nixos/         # system config, one concern per file (+ default.nix imports all)
+modules/nixos/dev/     # system developer tooling: claude-code, mcp-nixos, docker
 home/                  # user config, one concern per file (+ default.nix)
 home/dev/              # developer tooling: git, gh, ssh
 ```
 
 - System modules merge via `modules/nixos/default.nix`; add a new file there.
 - `flake.nix` passes `specialArgs = { inherit inputs; }`, so modules can use
-  flake inputs (e.g. `modules/nixos/dev.nix` applies `inputs.mcp-nixos.overlays.default`).
+  flake inputs (e.g. `modules/nixos/dev/default.nix` applies `inputs.mcp-nixos.overlays.default`).
 
 ## Commands
 
