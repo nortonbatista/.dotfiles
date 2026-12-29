@@ -26,7 +26,7 @@ home/dev/              # developer tooling: git, gh, ssh
 
 - System modules merge via `modules/nixos/default.nix`; add a new file there.
 - `flake.nix` passes `specialArgs = { inherit inputs; }`, so modules can use
-  flake inputs (e.g. `modules/nixos/dev/default.nix` applies `inputs.mcp-nixos.overlays.default`).
+  flake inputs (e.g. `modules/nixos/dev/claude.nix` applies `inputs.mcp-nixos.overlays.default`).
 
 ## Commands
 
