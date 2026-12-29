@@ -8,7 +8,6 @@
     ./locale.nix
     ./desktop.nix
     ./audio.nix
-    ./printing.nix
     ./fonts.nix
     ./shell.nix
     ./users.nix
