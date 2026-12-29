@@ -66,4 +66,5 @@ home/dev/              # developer tooling: git, gh, ssh
 - GNOME is slimmed via `environment.gnome.excludePackages` and
   `documentation.doc.enable = false` in `modules/nixos/desktop.nix`.
 - `mcp-nixos` comes from its **flake overlay** (not nixpkgs, which is too old and
-  fails to build on unstable). It's registered as a Claude Code MCP server.
+  fails to build on unstable). It's registered as a Claude Code MCP
+  server in `.mcp.json`.
