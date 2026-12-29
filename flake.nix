@@ -16,11 +16,29 @@
       url = "github:utensils/mcp-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Formatter + `nix flake check` formatting check (nixfmt via treefmt).
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      treefmt-nix,
+      ...
+    }@inputs:
     let
       system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+      treefmtEval = treefmt-nix.lib.evalModule pkgs {
+        projectRootFile = "flake.nix";
+        programs.nixfmt.enable = true;
+      };
     in
     {
       # System configuration. Build & activate with:
@@ -40,5 +58,12 @@
         };
         modules = [ ./home ];
       };
+
+      # `nix fmt` — format every .nix file with nixfmt.
+      formatter.${system} = treefmtEval.config.build.wrapper;
+
+      # `nix flake check` also runs this formatting check (in addition to
+      # evaluating/building the configs above).
+      checks.${system}.formatting = treefmtEval.config.build.check self;
     };
 }
