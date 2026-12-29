@@ -9,6 +9,12 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # Log norton in automatically, skipping the GDM login screen.
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "norton";
+  };
+
   # X11 keyboard layout (console/TTY keymap lives in locale.nix).
   services.xserver.xkb = {
     layout = "us";
