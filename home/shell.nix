@@ -1,11 +1,8 @@
-# Modern CLI tooling: prompt, nicer coreutils replacements, fuzzy navigation.
+# Modern CLI tooling: nicer coreutils replacements, fuzzy navigation.
 # Zsh integrations hook into programs.zsh (enabled in ./zsh.nix).
 { ... }:
 
 {
-  # Cross-shell prompt (git/status aware).
-  programs.starship.enable = true;
-
   # `ls` replacement with colours, icons and git awareness.
   # Zsh integration adds ls/ll/la/lt aliases.
   programs.eza = {
