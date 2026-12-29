@@ -4,6 +4,8 @@
 {
   # systemd-boot on EFI.
   boot.loader.systemd-boot.enable = true;
+  # Keep /boot (1 GB) from filling up with old kernels.
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Unlock the encrypted swap device at boot.
