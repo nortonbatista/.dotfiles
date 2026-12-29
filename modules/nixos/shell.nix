@@ -10,4 +10,8 @@
     enableGlobalCompInit = false;
   };
   users.users.norton.shell = pkgs.zsh;
+
+  # /bin/sh, used by `#!/bin/sh` scripts and system(3). Dash is strictly
+  # POSIX: scripts relying on bashisms must use `#!/usr/bin/env bash`.
+  environment.binsh = "${pkgs.dash}/bin/dash";
 }
