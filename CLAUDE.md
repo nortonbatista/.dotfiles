@@ -50,8 +50,7 @@ home/dev/              # developer tooling: git, gh, ssh
   writing them. Training data lags nixpkgs and options get renamed — this repo
   has already hit `programs.git.settings`, `services.displayManager.*`,
   `programs.ssh.settings`. Watch for deprecation warnings on every build.
-- **Commit as you go, atomically** — one logical change per commit. End messages
-  with: `Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>`.
+- **Commit as you go, atomically** — one logical change per commit.
 - **No secrets in the repo** — it's public. SSH private keys and tokens stay in
   `~/.ssh` / the system keyring. Use sops-nix or agenix if a secret ever needs
   to live in the config.
