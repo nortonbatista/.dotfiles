@@ -6,6 +6,7 @@
     ./git.nix
     ./gh.nix
     ./neovim.nix
+    ./python.nix
     ./ssh.nix
   ];
 }
